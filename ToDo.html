@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To-Do-List</title>
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            background-color: wheat;
+        }
+        body{
+            height: 100vh;
+            width: 100vw;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        input{
+            height: 20px;
+            width: 30vw;
+            text-align: left;
+            font-size: 16px;
+            font-weight: 100;
+        }
+        input::placeholder{
+            color: rgb(80, 78, 78);
+            padding: 20px;
+            text-align: center;
+
+        }
+        button{
+            height: 25px;
+            width: 50px;
+            background-color: green;
+            color: whitesmoke;
+        }
+        .Del{
+            background-color: red;
+            
+        }
+        .head{
+            text-align: center;
+            margin-right: 100px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    
+<div class="Todo">
+    <div class="head">
+        <label>Your Wish</label>
+    </div>
+    <input type="Text" placeholder="What you want to Do" id="input">
+    <button class="Del">DEL</button>
+    <button id="save">Save</button>
+    <p id="output"></p>
+    
+</div>
+<script>
+    let input = document.getElementById('input');
+    let output = document.getElementById('output');
+    let save = document.getElementById('save')
+    let del = document.getElementsByClassName('Del')
+
+    save.addEventListener('click', () => {
+        addtask();
+    });
+
+    input.addEventListener('keypress', (e) =>{
+        if(e.key == "Enter"){
+            addtask();
+        }
+    });
+
+    const addtask = () => {
+        const task = input.value;
+        if(task ==="") {
+            alert("Enter your task");
+            return;
+        }
+    
+
+    const li = document.createElement('li');
+    li.textContent = task;
+
+    const deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+
+  // Delete event
+  deleteBtn.addEventListener("click", () => {
+    li.remove();
+  });
+
+  li.appendChild(deleteBtn);
+  output.appendChild(li);
+
+  taskInput.value = "";
+
+};
+
+
+
+
+
+ </script>
+</body>
+</html>
+
+<!-- <!DOCTYPE html>
+<html>
+<head>
+  <title>To Do List</title>
+</head>
+<body>
+
+  <h2>My To Do List</h2>
+  <input type="text" id="taskInput" placeholder="Enter a task">
+  <button id="addBtn">Add</button>
+
+  <ul id="taskList"></ul>
+
+  <script>
+    let addBtn = document.getElementById("addBtn");
+let taskInput = document.getElementById("taskInput");
+let taskList = document.getElementById("taskList");
+
+// Add click event
+addBtn.addEventListener("click", addTask);
+
+// Add Enter key support
+taskInput.addEventListener("keypress", function (e) {
+  if (e.key === "Enter") {
+    addTask();
+  }
+});
+
+function addTask() {
+  let task = taskInput.value;
+
+  if (task === "") {
+    alert("Please enter a task");
+    return;
+  }
+
+  let li = document.createElement("li");
+  li.textContent = task;
+
+  // Delete button
+  let deleteBtn = document.createElement("button");
+  deleteBtn.textContent = "Delete";
+
+  deleteBtn.addEventListener("click", function () {
+    li.remove();
+  });
+
+  li.appendChild(deleteBtn);
+  taskList.appendChild(li);
+
+  taskInput.value = "";
+}
+
+  </script>
+</body>
+</html> --> 
